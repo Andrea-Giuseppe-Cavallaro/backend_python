@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="it">
+<head>
+    <meta charset="utf-8">
+    <title>{{ creature.get_name() }}</title>
+</head>
+<body>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <ul>
+            {% for msg in messages %}
+            <li>{{ msg }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    {% endwith %}
+
+    <h1>{{ row.name }} (ID: {{ row.id }})</h1>
+    <p>Height: {{ row.height }}</p>
+    <p>Weight: {{ row.weight }}</p>
+
+    {% set d = row.to_creature_dict() %}
+    <p>Types: {{ d.types | join(", ") }}</p>
+
+    <h3>Stats</h3>
+    <ul>
+        {% for k, v in d.stats.items() %}
+        <li>{{ k }}: {{ v }}</li>
+        {% endfor %}
+    </ul>
+
+    <form action="{{url_for('edit_creature', id=row.id)}}" method="get">
+        <button>Edit</button>
+    </form>
+    <form action="{{url_for('delete_creature', id=row.id)}}" method="post">
+        <button type="submit" value="Delete">Delete</button>
+    </form>
+    <form action="{{url_for('index')}}" method="get">
+        <button>Back to index</button>
+    </form>
+</body>
+</html>

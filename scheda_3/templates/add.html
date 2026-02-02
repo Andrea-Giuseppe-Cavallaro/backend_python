@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Add Pokemon</title>
+</head>
+<body>
+  <h1>Add Pokemon</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <ul>
+            {% for msg in messages %}
+            <li>{{ msg }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+    {% endwith %}
+
+  <form method="post" action="{{ url_for('add_creature') }}">
+    <label>Name or Id:</label>
+    <input type="text" name="creature_name">
+    <button type="submit">Add</button>
+  </form>
+
+  <form action="{{url_for('index')}}" method="get">
+    <button type="submit">Back to the list</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>Creature DB</title>
+</head>
+<body>
+  <h1>Saved Pokemon</h1>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul>
+        {% for msg in messages %}
+          <li>{{ msg }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  <form action="{{ url_for('add_creature') }}" method="get">
+    <button type="submit">Add new Pokemon</button>
+  </form>
+
+  {% if rows|length == 0 %}
+    <p>No Pokemon present</p>
+  {% else %}
+    <ul>
+      {% for row in rows %}
+        {% set d = row.to_creature_dict() %}
+          <li>
+            <strong>{{ d.name }}</strong>
+            height: {{ d.height }}, weight: {{ d.weight }}
+            types: [{{ d.types | join(", ") }}]
+            <form action="{{url_for('view_creature', id=d.id)}}" method="get" style="display:inline;">
+              <button type="submit">View</button>
+            </form>
+
+            <form action="{{ url_for('edit_creature', id=d.id) }}" method="get" style="display:inline;">
+              <button type="submit">Edit</button>
+            </form>
+            <form action="{{ url_for('delete_creature', id=d.id) }}" method="post" style="display:inline;">
+              <button type="submit">Delete</button>
+            </form>
+          </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</body>
+</html>
